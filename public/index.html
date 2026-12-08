@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Minecraft Server</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' fill='%235d9e3a'/><rect y='4' width='16' height='12' fill='%23866043'/></svg>">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <header>
+      <h1 id="site-title">Minecraft Server</h1>
+    </header>
+
+    <section class="card" id="status-card">
+      <div class="status-top">
+        <img id="favicon" alt="" width="64" height="64" hidden>
+        <div class="status-main">
+          <div class="motd" id="motd">Checking server…</div>
+          <div class="badges">
+            <span class="badge" id="state-badge"><span class="dot"></span><span id="state-text">Checking</span></span>
+            <span class="badge" id="version-badge" hidden></span>
+          </div>
+        </div>
+      </div>
+
+      <dl class="stats">
+        <div><dt>Address</dt><dd><button class="copy" id="address" title="Click to copy">—</button></dd></div>
+        <div><dt>Players</dt><dd id="players">—</dd></div>
+        <div><dt>Server version</dt><dd id="server-version">—</dd></div>
+        <div><dt>Ping</dt><dd id="latency">—</dd></div>
+      </dl>
+      <div id="player-list" class="player-list" hidden></div>
+      <p class="muted small" id="checked-at"></p>
+    </section>
+
+    <section class="card" id="downloads-card" hidden>
+      <h2>Downloads</h2>
+      <p class="muted">Files for players, such as client mods or resource packs.</p>
+      <div id="downloads"></div>
+    </section>
+
+    <section class="card" id="admin-card" hidden>
+      <h2>Manage files</h2>
+
+      <form id="login-form" class="login">
+        <input type="password" id="password" placeholder="Admin password" autocomplete="current-password" required>
+        <button type="submit">Log in</button>
+        <span class="error" id="login-error"></span>
+      </form>
+
+      <div id="admin" hidden>
+        <div class="tabs" id="folder-tabs"></div>
+
+        <label class="dropzone" id="dropzone">
+          <input type="file" id="file-input" multiple hidden>
+          <strong>Drop files here</strong> or click to choose
+          <span class="muted small" id="upload-hint"></span>
+        </label>
+        <div class="progress" id="progress" hidden><div id="progress-bar"></div></div>
+        <p class="small" id="upload-msg"></p>
+
+        <table class="files">
+          <thead><tr><th>File</th><th>Size</th><th>Modified</th><th></th></tr></thead>
+          <tbody id="file-list"></tbody>
+        </table>
+
+        <p class="muted small">Plugins and mods only load after a server restart.
+          <button class="link" id="logout">Log out</button></p>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
